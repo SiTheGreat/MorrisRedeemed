@@ -7,7 +7,7 @@
 	"ConfigSchema": {
 
 		"Residence": {
-			"AllowValues": "auto, CCAttic, Loft", // BoardingHouse
+			"AllowValues": "auto, CCAttic, Loft, BoardingHouse",
 			"Default": "auto",
 			"Description": "Where Morris lives, depending on what mods are installed. See Nexus description for details."
 		},
@@ -38,19 +38,30 @@
 		},
 
 		{
-			"Name": "Res",
+			"Name": "Housing",
 			"Value": "CCAttic",
 			"When": {
-				"Res": "auto",
+				"Res": "CCAttic, auto",
+				"HasMod |contains=CPBoardingHouse": "false",
 				"HasMod |contains=FireRedLily.NPCApartments": "false",
 			},
 		},
 
 		{
-			"Name": "Res",
+			"Name": "Housing",
+			"Value": "BoardingHouse",
+			"When": {
+				"Res": "BoardingHouse, auto",
+				"HasMod |contains=CPBoardingHouse": "true",
+			},
+		},
+
+		{
+			"Name": "Housing",
 			"Value": "Loft", // Hello! Quick note if you're referencing my mod for adding your NPC to Pelican Loft: this is a Dynamic Token (DT) that changes value based on the Config near the top of this file, using the When condition below. It then gets used in the House DT below to set which coordinates are fed into Morris' schedule files. You don't need this section unless your character has multiple homes depending on what mods the player has installed, you can just input the Loft coordinates directly into the schedule :) more info on DTs can be found in the Content Patcher 'Tokens' documentation.
 			"When": {
-				"Res": "auto",
+				"Res": "Loft, auto",
+				"HasMod |contains=CPBoardingHouse": "false",
 				"HasMod |contains=FireRedLily.NPCApartments": "true",
 			},
 		},
@@ -61,7 +72,7 @@
 			"Name": "House",
 			"Value": "Custom_Si_MR_Morris_CCRoom 4 6 0",
 			"When": {
-				"Res": "CCAttic",
+				"Housing": "CCAttic",
 			},
 		},
 
@@ -69,17 +80,17 @@
 			"Name": "House",
 			"Value": "FRL_NPCApt_Floor3 7 32 3", // Room 3F
 			"When": {
-				"Res": "Loft",
+				"Housing": "Loft",
 			},
 		},
 
-		// {
-		// 	"Name": "House",
-		// 	"Value": "Custom_BoardingHouse_BoardingHouse2 28 20 0", // For when BH gets updated to 1.6
-		// 	"When": {
-		// 		"Res": "BH",
-		// 	},
-		// },
+		{
+			"Name": "House",
+			"Value": "Custom_BoardingHouse_BoardingHouse2 28 20 0", // 2nd floor, 3rd room from bottom left
+			"When": {
+				"Housing": "BoardingHouse",
+			},
+		},
 
 		// Luau to Feast Of The Sun compat
 
@@ -358,7 +369,7 @@
 			"Action": "Include",
 			"FromFile": "assets/Events/Si_MR_Morris_CCEvents.json",
 			"When": {
-				"Res": "CCAttic",
+				"Housing": "CCAttic",
 			},
 		},
 
@@ -368,19 +379,19 @@
 			"Action": "Include",
 			"FromFile": "assets/Events/Si_MR_Morris_LoftEvents.json",
 			"When": {
-				"Res": "Loft",
+				"Housing": "Loft",
 			},
 		},
 
-		// {
-		// 	// Mail refers to Boarding House when BH installed
-		// 	"LogName": "MR BH Mail",
-		// 	"Action": "Include",
-		// 	"FromFile": "assets/Events/Si_MR_Morris_BHEvents.json",
-		// 	"When": {
-		// 		"Res": "BH",
-		// 	},
-		// },
+		{
+			// Mail refers to Boarding House
+			"LogName": "MR BH Mail",
+			"Action": "Include",
+			"FromFile": "assets/Events/Si_MR_Morris_BHEvents.json",
+			"When": {
+				"Housing": "BoardingHouse",
+			},
+		},
 
 		// Mail //////////////////////////////////////////////////////////
 
@@ -547,8 +558,6 @@
 			},
 		},
 
-		// Mods not updated for 1.6
-
 		// Stray Catfe - Update
 		{
 			"LogName": "MR SC Update Crossover",
@@ -556,10 +565,13 @@
 			"FromFile": "assets/Crossovers/Si_MR_SC.json",
 			"When": {
 				"HasSeenEvent:hostPlayer |contains=26220106": true,
-				"HasMod |contains=ch20youk.TSCCP": true,
-				"UntestedCrossoverContent": true,
+				"HasMod |contains=silver.straycatfe": true,
+				// "HasMod |contains=ch20youk.TSCCP": true,
+				"CrossoverContent": true,
 			},
 		},
+
+		// Mods not updated for 1.6
 
 		// Tricks and Treats
 		{
@@ -607,7 +619,7 @@
 			],
 		},
 
-		// Add CC attic warp from Town when Res==CCAttic
+		// Add CC attic warp from Town when Housing==CCAttic
 		{
 			// Add Community Center attic warp
 			"Action": "EditMap",
@@ -617,28 +629,26 @@
 			],
 			"When": {
 				"HasSeenEvent:hostPlayer |contains=26220101": "true",
-				"Res": "CCAttic",
+				"Housing": "CCAttic",
 			},
 		},
 
-		// Add Loft room when Res==Loft
+		// Add Loft room when Housing==Loft
 		// tbh I'm just going to use the default room for now
 		// Might make this later
 
-		// Add Boarding House room when Res==BH
-		// Disabled till BH gets updated for 1.6
-		// {
-		// 	// Add Boarding House room when BH is installed
-		// 	"LogName": "MR Boarding House Room",
-		// 	"Action": "EditMap",
-		// 	"Target": "Maps/Custom_BoardingHouse_BoardingHouse2",
-		// 	"FromFile": "assets/Maps/Si_MR_Morris_BHRoom.tmx",
-		// 	"ToArea": { "X": 24, "Y": 14, "Width": 11, "Height": 10 },
-		// 	"When": {
-		// 		"HasSeenEvent:hostPlayer |contains=26220101": true,
-		// 		"Res": "BH",
-		// 	},
-		// },
+		// Add Boarding House room when Housing=BoardingHouse
+		{
+			"LogName": "MR Boarding House Room",
+			"Action": "EditMap",
+			"Target": "Maps/Custom_BoardingHouse_BoardingHouse2",
+			"FromFile": "assets/Maps/Si_MR_Morris_BHRoom.tmx",
+			"ToArea": { "X": 24, "Y": 14, "Width": 11, "Height": 10 },
+			"When": {
+				"HasSeenEvent:hostPlayer |contains=26220101": true,
+				"Housing": "BoardingHouse",
+			},
+		},
 
 	]
 
