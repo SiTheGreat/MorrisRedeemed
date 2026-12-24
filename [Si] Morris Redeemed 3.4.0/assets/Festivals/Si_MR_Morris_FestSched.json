@@ -32,7 +32,7 @@
 			{
 				"Operation": "Append",
 				"Target": ["Entries", "Set-Up_additionalCharacters"],
-				"Value": "Si_MR_Morris 19 20 2",
+				"Value": "Si_MR_Morris 20 20 2",
 				"Delimiter": "/"
 			},
 			{
