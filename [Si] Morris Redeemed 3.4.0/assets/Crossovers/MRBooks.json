@@ -136,6 +136,24 @@
 			},
 		},
 
+		// Achievement Counter
+
+		{
+			"Action": "EditData",
+			"Target": "Data/TriggerActions",
+			"Entries": {
+				"MR_BC_AchievementCounter": {
+					"Id": "MR_BC_AchievementCounter",
+					"MarkActionApplied": true,
+					"Trigger": "DayEnding",
+					"Condition": "PLAYER_HAS_MAIL ALL Si.BC_UnlockedBooks",
+					"Actions": [
+						"IncrementStat bc_achievement 1", // add total number of books this mod adds to the achievement counter
+					]
+				},
+			},
+		},
+
 	// End //////////////////////////////////////////////////////////
 
 	]

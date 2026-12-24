@@ -456,8 +456,7 @@
 			"When": {
 				"CrossoverContent": true,
 				"HasMod: |contains=Si.BC": true,
-				"HasWalletItem |contains=MagnifyingGlass": true,
-				"HasWalletItem |contains=BearsKnowledge": true,
+				"HasFlag: |contains=Si.BC_UnlockedBooks": true,
 			}
 		},
 
