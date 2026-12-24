@@ -48,25 +48,25 @@
 			"DylanCCAquarium": "I spent half an hour gazing into that tank.#$b#Dylan really outdid himself.#$e#I'll have to ask him how I can best keep it clean.", // Eli & Dylan
 
 			// General dialogue
-			"1_2": "I've been using the Community Center's kitchen to cook hot meals.",
+			"1_2": "I've been using the Community Center's kitchen to cook hot meals. [649]",
 			"2_2": "Is it just me or does Shane look healthier these days?$3#$e#It's like he's glowing or something.$3#$e#Is that... normal?$3",
 			"3_2": "You're not going to believe this, but I met a wizard!#$e#He did magic in front of me, and there were these little talking fruits with him.#$e#And then he vanished!#$e#You believe me, right?",
 			"4_2": "This fresh valley air is really making me feel energized!$1",
-			"5_2": "Linus made me some maki rolls.#$e#He's a surprisingly good cook for not having a kitchen.",
+			"5_2": "Linus made me some maki rolls.#$e#He's a surprisingly good cook for not having a kitchen. [227]",
 			"6_2": "I used to get financial reports about Pelican Town as the Joja Mart manager.#$e#Based on what I've seen I think that vault should look a little more full...$3",
 			"7_2": "I swear I saw a blue chicken the other day.$3#$e#Have you ever heard of something like that?",
-			"8_2": "I've been learning to meal prep for each week.#$e#So efficient!$1",
+			"8_2": "I've been learning to meal prep for each week.#$e#So efficient!$1 [237]",
 			"9_2": "Hello @, how's the farm?",
 			"10_2": "The fireplace is quite warm.#$e#It reminds me of my old house.",
-			"11_2": "Linus brought me a fish from the lake yesterday.#$e#We shared it after I cooked it.#$e#It was delicious!$1",
+			"11_2": "Linus brought me a fish from the lake yesterday.#$e#We shared it after I cooked it.#$e#It was delicious!$1 [198]",
 			"12_2": "I wish the library was open later.#$e#I'd probably visit more often.#$e#There are some interesting books in there.",
 			"13_2": "What I'd do for some nice, fresh sushi right about now.",
 			"14_2": "Is it just me or does Shane look healthier these days?$3#$e#It's like he's glowing or something.$3#$e#Is that... normal?$3",
 			"15_2": "This fresh valley air is really making me feel energized!$1",
-			"16_2": "I've been using the Community Center's kitchen to cook hot meals.",
-			"17_2": "Linus brought me a fish from the lake yesterday.#$e#We shared it after I cooked it.#$e#It was delicious!$1",
+			"16_2": "I've been using the Community Center's kitchen to cook hot meals. [606]",
+			"17_2": "Linus brought me a fish from the lake yesterday.#$e#We shared it after I cooked it.#$e#It was delicious!$1 [214]",
 			"18_2": "I wish the library was open later.#$e#I'd probably visit more often.#$e#There are some interesting books in there.",
-			"19_2": "I've been learning to meal prep for each week.#$e#So efficient!",
+			"19_2": "I've been learning to meal prep for each week.#$e#So efficient! [200]",
 			"20_2": "Hello @, how's the farm?",
 			"21_2": "The fireplace is quite warm.#$e#It reminds me of my old house.",
 			"22_2": "You're not going to believe this, but I met a wizard!#$e#He did magic in front of me, and there were these little talking fruits with him.#$e#And then he vanished!#$e#You believe me, right?",
@@ -75,7 +75,7 @@
 			"25_2": "This fresh valley air is really making me feel energized!$1",
 			"26_2": "I swear I saw a blue chicken the other day.#$e#Have you ever heard of something like that?",
 			"27_2": "I used to get financial reports about Pelican Town as the Joja Mart manager.#$e#Based on what I've seen I think that vault should look a little more full...$3",
-			"28_2": "Linus made me some maki rolls.#$e#He's a surprisingly good cook for not having a kitchen.",
+			"28_2": "Linus made me some maki rolls.#$e#He's a surprisingly good cook for not having a kitchen. [228]",
 
 		}
 	}
