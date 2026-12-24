@@ -48,7 +48,7 @@
 
 		{
 			"Name": "Res",
-			"Value": "Loft",
+			"Value": "Loft", // Hello! Quick note if you're referencing my mod for adding your NPC to Pelican Loft: this is a Dynamic Token (DT) that changes value based on the Config near the top of this file, using the When condition below. It then gets used in the House DT below to set which coordinates are fed into Morris' schedule files. You don't need this section unless your character has multiple homes depending on what mods the player has installed, you can just input the Loft coordinates directly into the schedule :) more info on DTs can be found in the Content Patcher 'Tokens' documentation.
 			"When": {
 				"Res": "auto",
 				"HasMod |contains=FireRedLily.NPCApartments": "true",
